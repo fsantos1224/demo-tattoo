@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-barlow: var(--font-barlow), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+
+  --color-brand-primary: #F8133C;
+  --color-brand-hover: #d90e32;
+  --color-brand-dark: #121213;
+  --color-brand-card: #18181a;
+  --color-brand-border: rgba(255, 255, 255, 0.12);
+}
+
+body {
+  background-color: #121213;
+  color: #ffffff;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-barlow), sans-serif;
+  text-transform: uppercase;
+  font-weight: 900;
+}
