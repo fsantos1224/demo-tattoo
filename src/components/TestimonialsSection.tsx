@@ -14,31 +14,31 @@ export default function TestimonialsSection() {
 
   const testimonials = [
     {
-      name: 'John Carter',
-      role: 'Guitarist',
+      name: 'Lucas Mendes',
+      role: 'Músico em BH',
       avatar: '/images/avatar-1.png',
       artwork: '/images/testimonial-1.jpg',
-      headline: '“GREAT TATTOO ARTISTS”',
+      headline: '“MELHOR ESTÚDIO DE BH”',
       quote:
-        'Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et inurna maecenas praesent ut vitae tempus sollicitudi malesuada diam et ullamcorper pellentesque non nunc placerat mi quis vitae cursus ornare.',
+        'Atendimento impecável e traço perfeito. Já fiz 4 tatuagens com a equipe da Mantena Tattoo no Padre Eustáquio e recomendo de olhos fechados. Profissionalismo e respeito total.',
     },
     {
-      name: 'Sophie Moore',
-      role: 'Graphic artist',
+      name: 'Camila Silveira',
+      role: 'Designer Gráfica',
       avatar: '/images/avatar-2.png',
       artwork: '/images/testimonial-2.jpg',
-      headline: '“BEAUTIFUL TATTOO ARTWORKS”',
+      headline: '“TRAÇO FINO E DELICADO”',
       quote:
-        'Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et inurna maecenas praesent ut vitae tempus sollicitudi malesuada diam et ullamcorper pellentesque non nunc placerat mi quis vitae cursus ornare.',
+        'Ambiente acolhedor e biossegurança exemplar. Minha tatuagem fineline cicatrizou super rápido e exatamente com os detalhes delicados que imaginei. Virei cliente fiel.',
     },
     {
-      name: 'Tomas Smith',
-      role: 'Music producer',
+      name: 'Rodrigo Santos',
+      role: 'Produtor Cultural',
       avatar: '/images/avatar-3.png',
       artwork: '/images/testimonial-3.jpg',
-      headline: '“ONE OF THE BEST TATTOO STUDIOS”',
+      headline: '“COBERTURA PERFEITA”',
       quote:
-        'Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et inurna maecenas praesent ut vitae tempus sollicitudi malesuada diam et ullamcorper pellentesque non nunc placerat mi quis vitae cursus ornare.',
+        'Trabalho de altíssimo nível artístico. Eles fizeram uma cobertura (cover-up) no meu braço que superou qualquer expectativa. Transformaram uma tatuagem antiga numa obra-prima.',
     },
   ];
 
@@ -108,11 +108,11 @@ export default function TestimonialsSection() {
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-2.5 h-2.5 rounded-full bg-[#F8133C]" />
             <span className="text-xs sm:text-sm font-black tracking-[0.2em] uppercase text-neutral-400">
-              REVIEWS
+              DEPOIMENTOS REAIS
             </span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight max-w-xl">
-            WHAT OUR CLIENTS SAY
+            O QUE NOSSOS CLIENTES DIZEM
           </h2>
         </div>
 

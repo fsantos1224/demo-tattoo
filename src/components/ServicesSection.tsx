@@ -12,24 +12,33 @@ export default function ServicesSection() {
   const bgMachineRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
 
+  const whatsappUrl =
+    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20';
+
   const services = [
     {
-      title: 'TATTOO',
-      description: 'Plesuada nisl egestas amet netus lectus tada diamrper et in.',
-      price: '$40 USD',
+      title: 'TATUAGEM AUTORAL',
+      description:
+        'Criações exclusivas em traço fino, blackwork, realismo e sombreamento profissional.',
+      price: 'A partir de R$ 150',
       icon: '/images/service-tattoo.svg',
+      linkText: 'Tatuagem',
     },
     {
-      title: 'PIERCING',
-      description: 'Magna nisl egestas amet netus malesuada diamrper et in.',
-      price: '$40 USD',
+      title: 'BODY PIERCING',
+      description:
+        'Aplicação rápida e segura com joalheria em titânio cirúrgico e assepsia completa.',
+      price: 'A partir de R$ 80',
       icon: '/images/service-piercing.svg',
+      linkText: 'Piercing',
     },
     {
-      title: 'TATTOO REMOVAL',
-      description: 'Plesuada nisl egestas amet netus lectus tada diamrper et in.',
-      price: '$40 USD',
+      title: 'COBERTURA E REFORMA',
+      description:
+        'Especialistas em cover-up para transformar tatuagens antigas ou revitalizar cores e traços.',
+      price: 'Avaliação personalizada',
       icon: '/images/service-removal.svg',
+      linkText: 'Cobertura',
     },
   ];
 
@@ -72,7 +81,7 @@ export default function ServicesSection() {
 
   return (
     <section
-      id="services"
+      id="servicos"
       ref={containerRef}
       className="relative py-24 lg:py-32 border-b border-white/10 bg-[#0e0e0f] overflow-hidden"
     >
@@ -96,22 +105,21 @@ export default function ServicesSection() {
           <div className="inline-flex items-center justify-center gap-2 mb-4">
             <Image
               src="/images/icon-diamond.svg"
-              alt="Diamond"
+              alt="Diamante"
               width={32}
               height={23}
               className="w-6 h-auto"
             />
             <span className="text-xs sm:text-sm font-black tracking-[0.2em] uppercase text-[#F8133C]">
-              OUR SPECIALTIES
+              NOSSAS ESPECIALIDADES
             </span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-5">
-            ABOUT OUR SERVICES
+            SERVIÇOS DO ESTÚDIO
           </h2>
           <p className="text-base text-neutral-400 leading-relaxed">
-            Magna nisl egestas amet, netus lectus. Malesuada diam et ullamcorper et in. Urna
-            maecenas praesent ut vitae tempus sollicitudin pharetra ipsum, molestie. Urna,
-            scelerisque.
+            Do menor traço delicado ao fechamento completo, cada procedimento segue os mais
+            rigorosos padrões de higiene, anestésicos tópicos seguros e cuidados pós-sessão.
           </p>
         </div>
 
@@ -142,7 +150,7 @@ export default function ServicesSection() {
 
               <div className="pt-6 border-t border-white/10 flex items-baseline justify-between">
                 <span className="text-xs uppercase tracking-wider text-neutral-400 font-semibold">
-                  Starting at
+                  Investimento
                 </span>
                 <span className="text-xl font-black text-white tracking-tight">
                   {service.price}
@@ -155,16 +163,18 @@ export default function ServicesSection() {
         {/* Actions Row */}
         <div className="flex flex-wrap items-center justify-center gap-5">
           <Link
-            href="#contact"
+            href="https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Mantena%20Tattoo"
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/20"
           >
-            Book now
+            Agendar no WhatsApp
           </Link>
           <Link
-            href="#services"
+            href="#portfolio"
             className="border border-white/20 hover:border-white text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 bg-transparent hover:bg-white/5 transition duration-200"
           >
-            Browse all services
+            Ver nosso portfólio
           </Link>
         </div>
       </div>

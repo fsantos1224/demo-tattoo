@@ -11,29 +11,32 @@ export default function ProductsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
+  const whatsappBase =
+    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20comprar%20o%20produto:%20';
+
   const products = [
     {
-      title: 'TATTOO INK (100ML)',
-      description: 'Tanisl egestas amer netus lectus Malesuada diamrper',
-      price: '$ 50.00 USD',
+      title: 'POMADA CICATRIZANTE (100G)',
+      description: 'Fórmula calmante natural com vitamina E para cicatrização perfeita.',
+      price: 'R$ 45,00',
       image: '/images/product-ink-100ml.png',
     },
     {
-      title: 'TATTOO INK (500ML)',
-      description: 'Tanisl egestas amer netus lectus Malesuada diamrper',
-      price: '$ 150.00 USD',
+      title: 'SABONETE ANTISSÉPTICO (250ML)',
+      description: 'Higienização profunda com pH fisiológico para pele recém tatuada.',
+      price: 'R$ 38,00',
       image: '/images/product-ink-500ml.png',
     },
     {
-      title: 'TATTOO INK (100ML COLOR PACK)',
-      description: 'Tanisl egestas amer netus lectus Malesuada diamrper',
-      price: '$ 500.00 USD',
+      title: 'KIT CUIDADO COMPLETO',
+      description: 'Pomada, sabonete especial e filme protetor respirável.',
+      price: 'R$ 95,00',
       image: '/images/product-ink-colorpack.png',
     },
     {
-      title: 'TATTOO MACHINE (MODEL X)',
-      description: 'Tanisl egestas amer netus lectus Malesuada diamrper',
-      price: '$ 250.00 USD',
+      title: 'CAMISETA MANTENA TATTOO',
+      description: 'Algodão premium 100% com arte autoral silkada nas costas.',
+      price: 'R$ 89,00',
       image: '/images/product-machine-modelx.png',
     },
   ];
@@ -64,7 +67,7 @@ export default function ProductsSection() {
 
   return (
     <section
-      id="shop"
+      id="produtos"
       ref={containerRef}
       className="py-24 lg:py-32 border-b border-white/10 bg-[#0e0e0f]"
     >
@@ -74,21 +77,21 @@ export default function ProductsSection() {
           <div className="inline-flex items-center justify-center gap-2 mb-4">
             <Image
               src="/images/icon-diamond.svg"
-              alt="Diamond"
+              alt="Diamante"
               width={32}
               height={23}
               className="w-6 h-auto"
             />
             <span className="text-xs sm:text-sm font-black tracking-[0.2em] uppercase text-[#F8133C]">
-              MERCH & SUPPLIES
+              LOJA & CUIDADOS
             </span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-5">
-            OUR PRODUCTS
+            PRODUTOS DO ESTÚDIO
           </h2>
           <p className="text-base text-neutral-400 leading-relaxed">
-            Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et inurna maecenas
-            praesent ut vitae tempus sollicitudi malesuada diam et ullamcorper.
+            Produtos profissionais selecionados para a cicatrização perfeita da sua tatuagem e
+            merch exclusivo do Mantena Tattoo.
           </p>
         </div>
 
@@ -125,9 +128,14 @@ export default function ProductsSection() {
                 <span className="text-base font-black text-white tracking-tight">
                   {item.price}
                 </span>
-                <span className="text-xs uppercase font-extrabold text-[#F8133C] group-hover:translate-x-1 transition-transform">
-                  Buy now &rarr;
-                </span>
+                <Link
+                  href={`${whatsappBase}${encodeURIComponent(item.title)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs uppercase font-extrabold text-[#F8133C] group-hover:translate-x-1 transition-transform"
+                >
+                  Pedir no Whats &rarr;
+                </Link>
               </div>
             </div>
           ))}
@@ -136,10 +144,12 @@ export default function ProductsSection() {
         {/* CTA Button */}
         <div className="text-center">
           <Link
-            href="#shop"
+            href="https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20os%20produtos%20dispon%C3%ADveis%20na%20loja%20do%20Mantena%20Tattoo"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/20"
           >
-            Browse all products
+            Consultar disponibilidade no WhatsApp
           </Link>
         </div>
       </div>

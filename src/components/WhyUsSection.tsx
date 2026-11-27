@@ -15,6 +15,9 @@ export default function WhyUsSection() {
   const feature1Ref = useRef<HTMLDivElement>(null);
   const feature2Ref = useRef<HTMLDivElement>(null);
 
+  const whatsappUrl =
+    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20Mantena%20Tattoo';
+
   useGSAP(
     () => {
       gsap.registerPlugin(ScrollTrigger);
@@ -79,7 +82,7 @@ export default function WhyUsSection() {
 
   return (
     <section
-      id="about"
+      id="sobre"
       ref={containerRef}
       className="py-24 lg:py-32 border-b border-white/10 bg-[#121213] overflow-hidden"
     >
@@ -89,12 +92,12 @@ export default function WhyUsSection() {
           <div className="lg:col-span-7">
             <div ref={textContentRef}>
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-6">
-                WHY CHOOSING US
+                POR QUE NOS ESCOLHER
               </h2>
               <p className="text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 max-w-xl">
-                Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et in urna
-                maecenas praesent ut vitae tempus sollicitudin pharetra ipsum molestie urna
-                scelerisque.
+                Com tradição e excelência desde 2001, nosso estúdio em Belo Horizonte combina
+                técnicas refinadas, esterilização de ponta e materiais 100% descartáveis para você
+                tatuar com total segurança e tranquilidade.
               </p>
             </div>
 
@@ -103,7 +106,7 @@ export default function WhyUsSection() {
               <div className="shrink-0 w-14 h-14 bg-white/5 border border-white/10 flex items-center justify-center p-3">
                 <Image
                   src="/images/icon-artists.svg"
-                  alt="Professional Tattoo Artists"
+                  alt="Tatuadores Profissionais"
                   width={40}
                   height={40}
                   className="w-8 h-8 object-contain"
@@ -111,10 +114,11 @@ export default function WhyUsSection() {
               </div>
               <div>
                 <h3 className="text-lg font-black uppercase text-white mb-1.5 tracking-wide">
-                  PROFESSIONAL TATTOO ARTISTS
+                  TATUADORES PROFISSIONAIS
                 </h3>
                 <p className="text-sm text-neutral-400 leading-relaxed max-w-md">
-                  Magna nisl egestas amet netus lectus Malesuada diamrper et in lorem ist.
+                  Equipe qualificada com domínio dos estilos mais procurados: Blackwork, Fineline,
+                  Realismo, Geek e Tradicional.
                 </p>
               </div>
             </div>
@@ -124,7 +128,7 @@ export default function WhyUsSection() {
               <div className="shrink-0 w-14 h-14 bg-white/5 border border-white/10 flex items-center justify-center p-3">
                 <Image
                   src="/images/icon-designs.svg"
-                  alt="Premium Designs"
+                  alt="Desenhos Exclusivos"
                   width={40}
                   height={40}
                   className="w-8 h-8 object-contain"
@@ -132,19 +136,22 @@ export default function WhyUsSection() {
               </div>
               <div>
                 <h3 className="text-lg font-black uppercase text-white mb-1.5 tracking-wide">
-                  PREMIUM DESIGNS
+                  DESENHOS EXCLUSIVOS
                 </h3>
                 <p className="text-sm text-neutral-400 leading-relaxed max-w-md">
-                  Magna nisl egestas amet netus lectus Malesuada diamrper et in lorem ist.
+                  Criamos sua arte do zero, ajustando proporções e detalhes para harmonizar
+                  perfeitamente com o seu corpo.
                 </p>
               </div>
             </div>
 
             <Link
-              href="#about"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/20"
             >
-              More about our studio
+              Falar com nossa equipe
             </Link>
           </div>
 
@@ -158,7 +165,7 @@ export default function WhyUsSection() {
               >
                 <Image
                   src="/images/why-us-up.jpg"
-                  alt="Studio artwork process"
+                  alt="Processo criativo Mantena Tattoo"
                   width={341}
                   height={439}
                   className="w-full h-auto object-cover hover:scale-105 transition duration-500"
@@ -172,7 +179,7 @@ export default function WhyUsSection() {
               >
                 <Image
                   src="/images/why-us-down.jpg"
-                  alt="Tattoo artist at work"
+                  alt="Tatuador em atendimento"
                   width={341}
                   height={439}
                   className="w-full h-auto object-cover hover:scale-105 transition duration-500"

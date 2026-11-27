@@ -122,22 +122,23 @@ export default function PortfolioSection() {
             <div className="inline-flex items-center gap-2 mb-4">
               <span className="w-2.5 h-2.5 rounded-full bg-[#F8133C]" />
               <span className="text-xs sm:text-sm font-black tracking-[0.2em] uppercase text-neutral-400">
-                LATEST WORKS
+                TRABALHOS RECENTES
               </span>
             </div>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-6 leading-[1.05]">
-              TAKE A LOOK AT OUR TATTOO PORTFOLIO
+              CONFIRA NOSSO PORTFÓLIO DE TATUAGENS
             </h2>
             <p className="text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 max-w-lg">
-              Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et in urna
-              maecenas praesent ut vitae tempus sollicitudin pharetra ipsum molestie urna
-              scelerisque.
+              Veja algumas das artes que saíram das bancadas do nosso estúdio em Belo Horizonte.
+              Cada linha, sombra e cor reflete dedicação total à arte na pele.
             </p>
             <Link
-              href="#portfolio"
+              href="https://www.instagram.com/mantenatattoo"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/20"
             >
-              Browse portfolio
+              Ver mais no Instagram
             </Link>
           </div>
 
@@ -150,7 +151,7 @@ export default function PortfolioSection() {
               <div className="relative aspect-[485/531] overflow-hidden bg-black">
                 <Image
                   src="/images/portfolio-main.png"
-                  alt="Tattoo Portfolio Feature"
+                  alt="Destaque do Portfólio Mantena Tattoo"
                   width={485}
                   height={531}
                   className="w-full h-auto object-cover hover:scale-108 transition-transform duration-700"

@@ -15,11 +15,14 @@ export default function HeroSection() {
   const contentRef = useRef<HTMLDivElement>(null);
   const featuresRef = useRef<HTMLDivElement>(null);
 
+  const whatsappUrl =
+    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento%20e%20agendar%20minha%20tatuagem%20no%20Mantena%20Tattoo';
+
   useGSAP(
     () => {
       gsap.registerPlugin(ScrollTrigger);
 
-      // 1. Entrance timeline
+      // Entrance timeline
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       tl.from(taglineRef.current, {
@@ -57,7 +60,7 @@ export default function HeroSection() {
           '-=0.5',
         );
 
-      // 2. Machine ambient floating idle animation
+      // Machine ambient floating idle animation
       gsap.to(machineRef.current, {
         y: '-=16',
         rotate: '+=2.5',
@@ -67,7 +70,7 @@ export default function HeroSection() {
         ease: 'sine.inOut',
       });
 
-      // 3. Machine scroll-linked parallax scrub
+      // Machine scroll-linked parallax scrub
       gsap.to(machineRef.current, {
         y: 160,
         rotate: -8,
@@ -98,7 +101,7 @@ export default function HeroSection() {
       >
         <Image
           src="/images/floating-tattoo-machine.svg"
-          alt="Tattoo Machine"
+          alt="Máquina de Tatuagem"
           width={480}
           height={650}
           className="w-full h-auto drop-shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
@@ -111,7 +114,7 @@ export default function HeroSection() {
         <div ref={taglineRef} className="mb-6 inline-flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-[#F8133C] animate-pulse" />
           <span className="text-xs sm:text-sm font-black tracking-[0.25em] uppercase text-neutral-400">
-            WE ARE AN INDIE TATTOO STUDIO IN LOS ANGELES, CA
+            ESTÚDIO DE TATUAGEM NO PADRE EUSTÁQUIO, BELO HORIZONTE - MG
           </span>
         </div>
 
@@ -133,23 +136,25 @@ export default function HeroSection() {
         {/* Description & Buttons Area */}
         <div ref={contentRef}>
           <p className="max-w-2xl text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 font-normal">
-            Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et inurna maecenas
-            praesent ut vitae tempus sollicitudin pharetra ipsum molestie scelerisque aliquam vitae
-            magna.
+            Desde 2001 transformando ideias e sentimentos em arte autoral na pele. Tatuagens
+            exclusivas, biossegurança rigorosa e os melhores artistas de BH no coração do Padre
+            Eustáquio.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-16 sm:mb-24">
             <Link
-              href="#contact"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/25"
             >
-              Book now
+              Agendar no WhatsApp
             </Link>
             <Link
-              href="#about"
+              href="#sobre"
               className="border border-white/20 hover:border-white text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 bg-transparent hover:bg-white/5 transition duration-200"
             >
-              About our studio
+              Conhecer o estúdio
             </Link>
           </div>
         </div>
@@ -163,7 +168,7 @@ export default function HeroSection() {
             <div className="shrink-0 w-16 h-16 bg-white/5 border border-white/10 flex items-center justify-center p-3">
               <Image
                 src="/images/icon-artists.svg"
-                alt="Professional Tattoo Artists"
+                alt="Tatuadores Profissionais"
                 width={50}
                 height={50}
                 className="w-10 h-10 object-contain"
@@ -171,10 +176,10 @@ export default function HeroSection() {
             </div>
             <div>
               <h2 className="text-xl font-black uppercase text-white mb-2 tracking-wide">
-                PROFESSIONAL TATTOO ARTISTS
+                TATUADORES PROFISSIONAIS
               </h2>
               <p className="text-sm text-neutral-400 leading-relaxed">
-                Magna nisl egestas amet netus lectus Malesuada diamrper et in lorem ist.
+                Artistas experientes prontos para desenvolver sua ideia do traço fino ao realismo.
               </p>
             </div>
           </div>
@@ -183,7 +188,7 @@ export default function HeroSection() {
             <div className="shrink-0 w-16 h-16 bg-white/5 border border-white/10 flex items-center justify-center p-3">
               <Image
                 src="/images/icon-designs.svg"
-                alt="Premium Designs"
+                alt="Desenhos Exclusivos"
                 width={50}
                 height={50}
                 className="w-10 h-10 object-contain"
@@ -191,10 +196,10 @@ export default function HeroSection() {
             </div>
             <div>
               <h2 className="text-xl font-black uppercase text-white mb-2 tracking-wide">
-                PREMIUM DESIGNS
+                DESENHOS EXCLUSIVOS
               </h2>
               <p className="text-sm text-neutral-400 leading-relaxed">
-                Magna nisl egestas amet netus lectus Malesuada diamrper et in lorem ist.
+                Projetos autorais e personalizados criados especialmente para o seu estilo.
               </p>
             </div>
           </div>

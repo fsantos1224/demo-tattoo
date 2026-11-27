@@ -12,10 +12,10 @@ export default function InstagramSection() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   const photos = [
-    { src: '/images/insta-1.jpg', alt: 'Tattoo Art 1' },
-    { src: '/images/insta-2.jpg', alt: 'Tattoo Art 2' },
-    { src: '/images/insta-3.jpg', alt: 'Tattoo Art 3' },
-    { src: '/images/insta-4.jpg', alt: 'Tattoo Art 4' },
+    { src: '/images/insta-1.jpg', alt: 'Tatuagem Mantena Tattoo 1' },
+    { src: '/images/insta-2.jpg', alt: 'Tatuagem Mantena Tattoo 2' },
+    { src: '/images/insta-3.jpg', alt: 'Tatuagem Mantena Tattoo 3' },
+    { src: '/images/insta-4.jpg', alt: 'Tatuagem Mantena Tattoo 4' },
   ];
 
   useGSAP(
@@ -46,10 +46,10 @@ export default function InstagramSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <Link
-            href="https://www.instagram.com/"
+            href="https://www.instagram.com/mantenatattoo"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 px-5 py-2.5 rounded-full mb-6 transition"
+            className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 px-5 py-2.5 rounded-full mb-6 transition group"
           >
             <Image
               src="/images/icon-instagram.png"
@@ -58,25 +58,28 @@ export default function InstagramSection() {
               height={20}
               className="w-5 h-5 object-contain"
             />
-            <span className="text-sm font-bold text-white tracking-wider">
-              @tattooist_X
+            <span className="text-sm font-bold text-white tracking-wider group-hover:text-[#F8133C] transition-colors">
+              @mantenatattoo
             </span>
           </Link>
           <h2 className="text-4xl sm:text-5xl font-black text-white uppercase tracking-tight mb-4">
-            FOLLOW US ON INSTAGRAM
+            SIGA A MANTENA TATTOO NO INSTAGRAM
           </h2>
           <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-            Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et inurna maecenas
-            praesent ut vitae tempus sollicitudi malesuada diam et ullamcorper.
+            Acompanhe nossos flashes diários, artes autorais exclusivas e o dia a dia do nosso
+            estúdio no bairro Padre Eustáquio em Belo Horizonte.
           </p>
         </div>
 
         {/* 4 Photo Grid with Stagger Animation */}
         <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {photos.map((photo, i) => (
-            <div
+            <Link
               key={i}
-              className="relative aspect-square overflow-hidden border border-white/10 group cursor-pointer bg-black will-change-transform"
+              href="https://www.instagram.com/mantenatattoo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative aspect-square overflow-hidden border border-white/10 group cursor-pointer bg-black will-change-transform block"
             >
               <Image
                 src={photo.src}
@@ -93,7 +96,7 @@ export default function InstagramSection() {
                   className="w-9 h-9 drop-shadow-lg"
                 />
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

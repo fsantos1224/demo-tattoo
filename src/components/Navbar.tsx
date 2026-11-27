@@ -7,6 +7,8 @@ import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const whatsappUrl =
+    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Mantena%20Tattoo';
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#121213]/95 backdrop-blur-md border-b border-white/10">
@@ -15,7 +17,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center shrink-0">
           <Image
             src="/images/logo-header.svg"
-            alt="Tattooist X"
+            alt="Mantena Tattoo"
             width={194}
             height={42}
             className="h-10 w-auto"
@@ -26,22 +28,22 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider text-neutral-300">
           <Link href="/" className="text-white hover:text-[#F8133C] transition">
-            Home
+            Início
           </Link>
-          <Link href="#about" className="hover:text-[#F8133C] transition">
-            About
+          <Link href="#sobre" className="hover:text-[#F8133C] transition">
+            Sobre
           </Link>
-          <Link href="#services" className="hover:text-[#F8133C] transition">
-            Services
+          <Link href="#servicos" className="hover:text-[#F8133C] transition">
+            Serviços
           </Link>
           <Link href="#portfolio" className="hover:text-[#F8133C] transition">
-            Portfolio
+            Portfólio
           </Link>
-          <Link href="#shop" className="hover:text-[#F8133C] transition">
-            Shop
+          <Link href="#produtos" className="hover:text-[#F8133C] transition">
+            Produtos
           </Link>
-          <Link href="#contact" className="hover:text-[#F8133C] transition">
-            Contact
+          <Link href="#contato" className="hover:text-[#F8133C] transition">
+            Contato
           </Link>
         </nav>
 
@@ -51,12 +53,12 @@ export default function Navbar() {
           <button
             type="button"
             className="flex items-center gap-2 text-white hover:text-[#F8133C] transition cursor-pointer"
-            aria-label="View Cart"
+            aria-label="Ver Carrinho"
           >
             <div className="relative">
               <Image
                 src="/images/icon-cart.svg"
-                alt="Cart"
+                alt="Carrinho"
                 width={30}
                 height={30}
                 className="w-7 h-7"
@@ -69,10 +71,12 @@ export default function Navbar() {
 
           {/* Book Now Button */}
           <Link
-            href="#contact"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-8 py-3.5 rounded-none transition duration-200 shadow-lg shadow-[#F8133C]/20"
           >
-            Book now
+            Agendar Sessão
           </Link>
         </div>
 
@@ -82,7 +86,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="text-white p-2"
-            aria-label="Toggle menu"
+            aria-label="Menu"
           >
             {mobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
           </button>
@@ -97,51 +101,53 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className="text-white hover:text-[#F8133C] py-2 border-b border-white/5"
           >
-            Home
+            Início
           </Link>
           <Link
-            href="#about"
+            href="#sobre"
             onClick={() => setMobileMenuOpen(false)}
             className="text-neutral-300 hover:text-[#F8133C] py-2 border-b border-white/5"
           >
-            About
+            Sobre
           </Link>
           <Link
-            href="#services"
+            href="#servicos"
             onClick={() => setMobileMenuOpen(false)}
             className="text-neutral-300 hover:text-[#F8133C] py-2 border-b border-white/5"
           >
-            Services
+            Serviços
           </Link>
           <Link
             href="#portfolio"
             onClick={() => setMobileMenuOpen(false)}
             className="text-neutral-300 hover:text-[#F8133C] py-2 border-b border-white/5"
           >
-            Portfolio
+            Portfólio
           </Link>
           <Link
-            href="#shop"
+            href="#produtos"
             onClick={() => setMobileMenuOpen(false)}
             className="text-neutral-300 hover:text-[#F8133C] py-2 border-b border-white/5"
           >
-            Shop
+            Produtos
           </Link>
           <Link
-            href="#contact"
+            href="#contato"
             onClick={() => setMobileMenuOpen(false)}
             className="text-neutral-300 hover:text-[#F8133C] py-2 border-b border-white/5"
           >
-            Contact
+            Contato
           </Link>
           <div className="pt-2 flex items-center justify-between">
-            <span className="text-sm text-neutral-400">Cart (0)</span>
+            <span className="text-sm text-neutral-400">Carrinho (0)</span>
             <Link
-              href="#contact"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
               className="bg-[#F8133C] text-white font-extrabold text-sm uppercase px-6 py-3"
             >
-              Book now
+              Agendar
             </Link>
           </div>
         </div>
