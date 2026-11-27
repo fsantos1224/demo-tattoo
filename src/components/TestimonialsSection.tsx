@@ -1,10 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Image from 'next/image';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 
 export default function TestimonialsSection() {
   const [activeTab, setActiveTab] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const heartRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
 
   const testimonials = [
     {
@@ -36,16 +42,63 @@ export default function TestimonialsSection() {
     },
   ];
 
+  useGSAP(
+    () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Heart float & parallax
+      gsap.to(heartRef.current, {
+        y: '-=12',
+        rotate: '-=2',
+        duration: 3.5,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+
+      gsap.to(heartRef.current, {
+        y: 110,
+        rotate: -5,
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.5,
+        },
+      });
+
+      // Review box entrance
+      gsap.from(boxRef.current, {
+        opacity: 0,
+        y: 40,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 75%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+    },
+    { scope: containerRef },
+  );
+
   return (
-    <section className="relative py-24 lg:py-32 border-b border-white/10 bg-[#121213] overflow-hidden">
-      {/* Floating Heart Graphic */}
-      <div className="absolute right-[-40px] top-10 w-[240px] sm:w-[320px] pointer-events-none z-10 opacity-70 select-none">
+    <section
+      ref={containerRef}
+      className="relative py-24 lg:py-32 border-b border-white/10 bg-[#121213] overflow-hidden"
+    >
+      {/* Floating Heart Graphic with Parallax */}
+      <div
+        ref={heartRef}
+        className="absolute right-[-40px] top-10 w-[240px] sm:w-[320px] pointer-events-none z-10 opacity-70 select-none will-change-transform"
+      >
         <Image
           src="/images/floating-heart.png"
           alt=""
           width={362}
           height={800}
-          className="w-full h-auto drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)]"
+          className="w-full h-auto drop-shadow-[0_20px_45px_rgba(0,0,0,0.85)]"
         />
       </div>
 
@@ -64,7 +117,10 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Content Box */}
-        <div className="bg-[#18181b] border border-white/10 p-6 sm:p-10 lg:p-14">
+        <div
+          ref={boxRef}
+          className="bg-[#18181b] border border-white/10 p-6 sm:p-10 lg:p-14 shadow-2xl"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left: Client Artwork Photo */}
             <div className="lg:col-span-5">
@@ -73,7 +129,7 @@ export default function TestimonialsSection() {
                   src={testimonials[activeTab].artwork}
                   alt={testimonials[activeTab].name}
                   fill
-                  className="object-cover transition-all duration-700"
+                  className="object-cover transition-all duration-700 hover:scale-105"
                 />
               </div>
             </div>

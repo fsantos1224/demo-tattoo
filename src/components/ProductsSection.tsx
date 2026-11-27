@@ -1,7 +1,16 @@
+'use client';
+
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 
 export default function ProductsSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
   const products = [
     {
       title: 'TATTOO INK (100ML)',
@@ -29,8 +38,36 @@ export default function ProductsSection() {
     },
   ];
 
+  useGSAP(
+    () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      if (gridRef.current) {
+        const cards = gridRef.current.children;
+        gsap.from(cards, {
+          opacity: 0,
+          y: 50,
+          scale: 0.94,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+      }
+    },
+    { scope: containerRef },
+  );
+
   return (
-    <section id="shop" className="py-24 lg:py-32 border-b border-white/10 bg-[#0e0e0f]">
+    <section
+      id="shop"
+      ref={containerRef}
+      className="py-24 lg:py-32 border-b border-white/10 bg-[#0e0e0f]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 lg:mb-20">
@@ -50,16 +87,20 @@ export default function ProductsSection() {
             OUR PRODUCTS
           </h2>
           <p className="text-base text-neutral-400 leading-relaxed">
-            Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et inurna maecenas praesent ut vitae tempus sollicitudi malesuada diam et ullamcorper.
+            Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et inurna maecenas
+            praesent ut vitae tempus sollicitudi malesuada diam et ullamcorper.
           </p>
         </div>
 
         {/* 4 Products Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-16">
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-16"
+        >
           {products.map((item, index) => (
             <div
               key={index}
-              className="bg-[#18181b] border border-white/10 p-6 flex flex-col justify-between hover:border-[#F8133C]/60 hover:bg-[#1f1f23] transition-all duration-300 group"
+              className="bg-[#18181b] border border-white/10 p-6 flex flex-col justify-between hover:border-[#F8133C]/60 hover:bg-[#1f1f23] transition-all duration-300 group will-change-transform"
             >
               <div>
                 {/* Product Image Box */}

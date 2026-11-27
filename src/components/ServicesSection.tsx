@@ -1,7 +1,17 @@
+'use client';
+
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 
 export default function ServicesSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const bgMachineRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+
   const services = [
     {
       title: 'TATTOO',
@@ -23,10 +33,54 @@ export default function ServicesSection() {
     },
   ];
 
+  useGSAP(
+    () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Background machine parallax
+      gsap.to(bgMachineRef.current, {
+        y: 100,
+        rotate: 4,
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.5,
+        },
+      });
+
+      // Staggered reveal of service cards
+      if (cardsRef.current) {
+        const cards = cardsRef.current.children;
+        gsap.from(cards, {
+          opacity: 0,
+          y: 60,
+          scale: 0.95,
+          duration: 0.9,
+          stagger: 0.18,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: cardsRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+      }
+    },
+    { scope: containerRef },
+  );
+
   return (
-    <section id="services" className="relative py-24 lg:py-32 border-b border-white/10 bg-[#0e0e0f] overflow-hidden">
+    <section
+      id="services"
+      ref={containerRef}
+      className="relative py-24 lg:py-32 border-b border-white/10 bg-[#0e0e0f] overflow-hidden"
+    >
       {/* Decorative floating tattoo machine faint in background */}
-      <div className="absolute left-[-100px] bottom-[-50px] w-[350px] pointer-events-none opacity-10 select-none">
+      <div
+        ref={bgMachineRef}
+        className="absolute left-[-100px] bottom-[-50px] w-[350px] pointer-events-none opacity-10 select-none will-change-transform"
+      >
         <Image
           src="/images/floating-tattoo-machine.svg"
           alt=""
@@ -55,16 +109,18 @@ export default function ServicesSection() {
             ABOUT OUR SERVICES
           </h2>
           <p className="text-base text-neutral-400 leading-relaxed">
-            Magna nisl egestas amet, netus lectus. Malesuada diam et ullamcorper et in. Urna maecenas praesent ut vitae tempus sollicitudin pharetra ipsum, molestie. Urna, scelerisque.
+            Magna nisl egestas amet, netus lectus. Malesuada diam et ullamcorper et in. Urna
+            maecenas praesent ut vitae tempus sollicitudin pharetra ipsum, molestie. Urna,
+            scelerisque.
           </p>
         </div>
 
         {/* 3 Services Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           {services.map((service, index) => (
             <div
               key={index}
-              className="bg-[#18181b] border border-white/10 p-8 lg:p-10 flex flex-col justify-between hover:border-[#F8133C]/50 hover:bg-[#1f1f23] transition-all duration-300 group"
+              className="bg-[#18181b] border border-white/10 p-8 lg:p-10 flex flex-col justify-between hover:border-[#F8133C]/60 hover:bg-[#1f1f23] transition-all duration-300 group will-change-transform"
             >
               <div>
                 <div className="w-20 h-20 bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:scale-105 group-hover:border-[#F8133C] transition-all">

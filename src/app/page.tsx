@@ -8,20 +8,23 @@ import ProductsSection from '@/components/ProductsSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import InstagramSection from '@/components/InstagramSection';
 import Footer from '@/components/Footer';
+import SmoothScroll from '@/components/SmoothScroll';
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen flex flex-col bg-[#121213]">
-      <Navbar />
-      <HeroSection />
-      <WhyUsSection />
-      <ServicesSection />
-      <StudioShowcase />
-      <PortfolioSection />
-      <ProductsSection />
-      <TestimonialsSection />
-      <InstagramSection />
-      <Footer />
-    </main>
+    <SmoothScroll>
+      <main className="min-h-screen flex flex-col bg-[#121213] selection:bg-[#F8133C] selection:text-white">
+        <Navbar />
+        <HeroSection />
+        <WhyUsSection />
+        <ServicesSection />
+        <StudioShowcase />
+        <PortfolioSection />
+        <ProductsSection />
+        <TestimonialsSection />
+        <InstagramSection />
+        <Footer />
+      </main>
+    </SmoothScroll>
   );
 }

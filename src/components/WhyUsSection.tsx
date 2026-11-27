@@ -1,22 +1,105 @@
+'use client';
+
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 
 export default function WhyUsSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const backImageRef = useRef<HTMLDivElement>(null);
+  const frontImageRef = useRef<HTMLDivElement>(null);
+  const textContentRef = useRef<HTMLDivElement>(null);
+  const feature1Ref = useRef<HTMLDivElement>(null);
+  const feature2Ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Parallax on Dual Images
+      gsap.to(backImageRef.current, {
+        y: -35,
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.2,
+        },
+      });
+
+      gsap.to(frontImageRef.current, {
+        y: 45,
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.5,
+        },
+      });
+
+      // Text and Features Reveal
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 75%',
+          toggleActions: 'play none none reverse',
+        },
+        defaults: { ease: 'power3.out' },
+      });
+
+      tl.from(textContentRef.current, {
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+      })
+        .from(
+          feature1Ref.current,
+          {
+            opacity: 0,
+            x: -30,
+            duration: 0.6,
+          },
+          '-=0.4',
+        )
+        .from(
+          feature2Ref.current,
+          {
+            opacity: 0,
+            x: -30,
+            duration: 0.6,
+          },
+          '-=0.3',
+        );
+    },
+    { scope: containerRef },
+  );
+
   return (
-    <section id="about" className="py-24 lg:py-32 border-b border-white/10 bg-[#121213]">
+    <section
+      id="about"
+      ref={containerRef}
+      className="py-24 lg:py-32 border-b border-white/10 bg-[#121213] overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Content */}
           <div className="lg:col-span-7">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-6">
-              WHY CHOOSING US
-            </h2>
-            <p className="text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 max-w-xl">
-              Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et in urna maecenas praesent ut vitae tempus sollicitudin pharetra ipsum molestie urna scelerisque.
-            </p>
+            <div ref={textContentRef}>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-6">
+                WHY CHOOSING US
+              </h2>
+              <p className="text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 max-w-xl">
+                Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et in urna
+                maecenas praesent ut vitae tempus sollicitudin pharetra ipsum molestie urna
+                scelerisque.
+              </p>
+            </div>
 
             {/* Feature 1 */}
-            <div className="flex items-start gap-5 mb-8">
+            <div ref={feature1Ref} className="flex items-start gap-5 mb-8">
               <div className="shrink-0 w-14 h-14 bg-white/5 border border-white/10 flex items-center justify-center p-3">
                 <Image
                   src="/images/icon-artists.svg"
@@ -37,7 +120,7 @@ export default function WhyUsSection() {
             </div>
 
             {/* Feature 2 */}
-            <div className="flex items-start gap-5 mb-10">
+            <div ref={feature2Ref} className="flex items-start gap-5 mb-10">
               <div className="shrink-0 w-14 h-14 bg-white/5 border border-white/10 flex items-center justify-center p-3">
                 <Image
                   src="/images/icon-designs.svg"
@@ -65,11 +148,14 @@ export default function WhyUsSection() {
             </Link>
           </div>
 
-          {/* Right Column: Dual Images Composition */}
+          {/* Right Column: Dual Images Composition with Depth Parallax */}
           <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[420px]">
               {/* Image 1 - Top/Back */}
-              <div className="relative z-10 w-[78%] border-2 border-white/15 overflow-hidden shadow-2xl">
+              <div
+                ref={backImageRef}
+                className="relative z-10 w-[78%] border-2 border-white/15 overflow-hidden shadow-2xl will-change-transform"
+              >
                 <Image
                   src="/images/why-us-up.jpg"
                   alt="Studio artwork process"
@@ -80,7 +166,10 @@ export default function WhyUsSection() {
               </div>
 
               {/* Image 2 - Bottom/Front overlapping */}
-              <div className="relative z-20 w-[78%] ml-auto -mt-24 sm:-mt-32 border-2 border-[#121213] outline outline-2 outline-white/15 overflow-hidden shadow-2xl">
+              <div
+                ref={frontImageRef}
+                className="relative z-20 w-[78%] ml-auto -mt-24 sm:-mt-32 border-2 border-[#121213] outline outline-2 outline-white/15 overflow-hidden shadow-2xl will-change-transform"
+              >
                 <Image
                   src="/images/why-us-down.jpg"
                   alt="Tattoo artist at work"

@@ -1,7 +1,16 @@
+'use client';
+
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 
 export default function InstagramSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
   const photos = [
     { src: '/images/insta-1.jpg', alt: 'Tattoo Art 1' },
     { src: '/images/insta-2.jpg', alt: 'Tattoo Art 2' },
@@ -9,8 +18,31 @@ export default function InstagramSection() {
     { src: '/images/insta-4.jpg', alt: 'Tattoo Art 4' },
   ];
 
+  useGSAP(
+    () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      if (gridRef.current) {
+        const items = gridRef.current.children;
+        gsap.from(items, {
+          opacity: 0,
+          scale: 0.88,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+      }
+    },
+    { scope: containerRef },
+  );
+
   return (
-    <section className="py-24 border-b border-white/10 bg-[#0e0e0f]">
+    <section ref={containerRef} className="py-24 border-b border-white/10 bg-[#0e0e0f]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <Link
@@ -34,16 +66,17 @@ export default function InstagramSection() {
             FOLLOW US ON INSTAGRAM
           </h2>
           <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-            Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et inurna maecenas praesent ut vitae tempus sollicitudi malesuada diam et ullamcorper.
+            Magna nisl egestas amet netus lectus malesuada diam et ullamcorper et inurna maecenas
+            praesent ut vitae tempus sollicitudi malesuada diam et ullamcorper.
           </p>
         </div>
 
-        {/* 4 Photo Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        {/* 4 Photo Grid with Stagger Animation */}
+        <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {photos.map((photo, i) => (
             <div
               key={i}
-              className="relative aspect-square overflow-hidden border border-white/10 group cursor-pointer bg-black"
+              className="relative aspect-square overflow-hidden border border-white/10 group cursor-pointer bg-black will-change-transform"
             >
               <Image
                 src={photo.src}
