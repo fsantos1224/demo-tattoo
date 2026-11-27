@@ -1,12 +1,29 @@
 'use client';
 
+import { useEffect } from 'react';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
+import { lockScroll, unlockScroll } from '@/lib/lenis';
 import { X, Trash2, Plus, Minus, ShoppingBag } from 'lucide-react';
 
 export default function CartDrawer() {
   const { items, removeItem, updateQuantity, clearCart, cartTotal, isCartOpen, setIsCartOpen } =
     useCart();
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+
+    lockScroll();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsCartOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      unlockScroll();
+    };
+  }, [isCartOpen, setIsCartOpen]);
 
   if (!isCartOpen) return null;
 
@@ -78,7 +95,10 @@ export default function CartDrawer() {
           </div>
 
           {/* Items List */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-4 divide-y divide-white/5">
+          <div
+            className="flex-1 overflow-y-auto p-6 space-y-4 divide-y divide-white/5"
+            data-lenis-prevent
+          >
             {items.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <ShoppingBag className="w-16 h-16 text-neutral-600 mb-4" />
@@ -95,6 +115,7 @@ export default function CartDrawer() {
                       src={item.image}
                       alt={item.title}
                       fill
+                      sizes="64px"
                       className="object-contain"
                     />
                   </div>

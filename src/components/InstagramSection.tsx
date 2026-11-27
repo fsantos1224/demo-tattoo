@@ -12,10 +12,22 @@ export default function InstagramSection() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   const photos = [
-    { src: '/images/insta-1.jpg', alt: 'Tatuagem Mantena Tattoo 1' },
-    { src: '/images/insta-2.jpg', alt: 'Tatuagem Mantena Tattoo 2' },
-    { src: '/images/insta-3.jpg', alt: 'Tatuagem Mantena Tattoo 3' },
-    { src: '/images/insta-4.jpg', alt: 'Tatuagem Mantena Tattoo 4' },
+    {
+      src: '/images/portfolio/05.webp',
+      alt: 'Tatuagem realista de leão com cruz e mãos em oração no braço',
+    },
+    {
+      src: '/images/portfolio/08.webp',
+      alt: 'Tatuagem de lobo com flores em traço fino no antebraço',
+    },
+    {
+      src: '/images/portfolio/10.webp',
+      alt: 'Tatuagem realista de aranha com marca vermelha na nuca',
+    },
+    {
+      src: '/images/portfolio/11.webp',
+      alt: 'Tatuagem blackwork com personagens de animação stop motion no braço',
+    },
   ];
 
   useGSAP(
@@ -23,19 +35,31 @@ export default function InstagramSection() {
       gsap.registerPlugin(ScrollTrigger);
 
       if (gridRef.current) {
-        const items = gridRef.current.children;
-        gsap.from(items, {
-          opacity: 0,
-          scale: 0.88,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
-          },
+        const items = Array.from(gridRef.current.children);
+        let played = false;
+        const reveal = () => {
+          if (played) return;
+          played = true;
+          gsap.fromTo(
+            items,
+            { opacity: 0, scale: 0.88 },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.8,
+              stagger: 0.1,
+              ease: 'power3.out',
+            },
+          );
+        };
+        gsap.set(items, { opacity: 0, scale: 0.88 });
+        const trigger = ScrollTrigger.create({
+          trigger: gridRef.current,
+          start: 'top 80%',
+          once: true,
+          onEnter: reveal,
         });
+        if (trigger.progress > 0) reveal();
       }
     },
     { scope: containerRef },
@@ -52,7 +76,7 @@ export default function InstagramSection() {
             className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 px-5 py-2.5 rounded-full mb-6 transition group"
           >
             <Image
-              src="/images/icon-instagram.png"
+              src="/images/icon-instagram.webp"
               alt="Instagram"
               width={20}
               height={20}
@@ -66,8 +90,8 @@ export default function InstagramSection() {
             SIGA A MANTENA TATTOO NO INSTAGRAM
           </h2>
           <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-            Acompanhe nossos flashes diários, artes autorais exclusivas e o dia a dia do nosso
-            estúdio no bairro Padre Eustáquio em Belo Horizonte.
+            Acompanhe os flashes diários, as artes autorais exclusivas e o dia a dia do estúdio
+            de Agnaldo Junior no bairro Padre Eustáquio em Belo Horizonte.
           </p>
         </div>
 
@@ -85,11 +109,12 @@ export default function InstagramSection() {
                 src={photo.src}
                 alt={photo.alt}
                 fill
+                sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover group-hover:scale-110 group-hover:opacity-80 transition duration-500"
               />
               <div className="absolute inset-0 bg-[#F8133C]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <Image
-                  src="/images/icon-instagram.png"
+                  src="/images/icon-instagram.webp"
                   alt=""
                   width={36}
                   height={36}

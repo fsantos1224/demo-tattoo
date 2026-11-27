@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { lenisStore } from '@/lib/lenis';
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
-
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
@@ -19,7 +18,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       wheelMultiplier: 1.05,
     });
 
-    lenisRef.current = lenis;
+    lenisStore.current = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -30,10 +29,16 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
 
+    // Recalculate trigger positions once images/fonts have settled
+    const refreshAfterLoad = () => ScrollTrigger.refresh();
+    if (document.readyState === 'complete') ScrollTrigger.refresh();
+    window.addEventListener('load', refreshAfterLoad);
+
     return () => {
+      window.removeEventListener('load', refreshAfterLoad);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      lenisStore.current = null;
     };
   }, []);
 

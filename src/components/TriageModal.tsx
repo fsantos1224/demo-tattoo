@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useCart } from '@/context/CartContext';
+import { lockScroll, unlockScroll } from '@/lib/lenis';
 import { X, Send, AlertCircle } from 'lucide-react';
 
 export default function TriageModal() {
@@ -21,6 +22,21 @@ export default function TriageModal() {
       setAssunto(triageInitialSubject);
     }
   }, [triageInitialSubject]);
+
+  useEffect(() => {
+    if (!isTriageOpen) return;
+
+    lockScroll();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsTriageOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      unlockScroll();
+    };
+  }, [isTriageOpen, setIsTriageOpen]);
 
   if (!isTriageOpen) return null;
 
@@ -67,7 +83,7 @@ export default function TriageModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
@@ -75,8 +91,8 @@ export default function TriageModal() {
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-xl bg-[#18181b] border border-white/15 p-6 sm:p-8 shadow-2xl z-10 my-8">
-        <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+      <div className="relative w-full max-w-xl max-h-[calc(100dvh-4rem)] bg-[#18181b] border border-white/15 shadow-2xl z-10 flex flex-col">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4 sm:px-8 border-b border-white/10">
           <div>
             <span className="text-xs font-bold text-[#F8133C] tracking-widest uppercase block mb-1">
               Atendimento Especializado
@@ -95,14 +111,15 @@ export default function TriageModal() {
           </button>
         </div>
 
-        {erro && (
-          <div className="mb-6 bg-red-900/30 border border-red-500/50 p-3 text-red-200 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
-            <span>{erro}</span>
-          </div>
-        )}
+        <div className="min-h-0 flex-1 overflow-y-auto p-6 sm:p-8" data-lenis-prevent>
+          {erro && (
+            <div className="mb-6 bg-red-900/30 border border-red-500/50 p-3 text-red-200 text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+              <span>{erro}</span>
+            </div>
+          )}
 
-        <form onSubmit={handleSubmit} className="space-y-5 text-sm">
+          <form onSubmit={handleSubmit} className="space-y-5 text-sm">
           {/* Nome */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
@@ -249,7 +266,8 @@ export default function TriageModal() {
               Seus dados serão enviados formatados para agilizar seu atendimento direto no estúdio.
             </p>
           </div>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   );

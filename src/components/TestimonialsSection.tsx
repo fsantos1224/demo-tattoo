@@ -16,17 +16,17 @@ export default function TestimonialsSection() {
     {
       name: 'Lucas Mendes',
       role: 'Músico em BH',
-      avatar: '/images/avatar-1.png',
-      artwork: '/images/testimonial-1.jpg',
+      avatar: '/images/avatar-1.webp',
+      artwork: '/images/testimonial-1.webp',
       headline: '“MELHOR ESTÚDIO DE BH”',
       quote:
-        'Atendimento impecável e traço perfeito. Já fiz 4 tatuagens com a equipe da Mantena Tattoo no Padre Eustáquio e recomendo de olhos fechados. Profissionalismo e respeito total.',
+        'Atendimento impecável e traço perfeito. Já fiz 4 tatuagens com o Agnaldo Junior na Mantena Tattoo no Padre Eustáquio e recomendo de olhos fechados. Profissionalismo e respeito total.',
     },
     {
       name: 'Camila Silveira',
       role: 'Designer Gráfica',
-      avatar: '/images/avatar-2.png',
-      artwork: '/images/testimonial-2.jpg',
+      avatar: '/images/avatar-2.webp',
+      artwork: '/images/testimonial-2.webp',
       headline: '“TRAÇO FINO E DELICADO”',
       quote:
         'Ambiente acolhedor e biossegurança exemplar. Minha tatuagem fineline cicatrizou super rápido e exatamente com os detalhes delicados que imaginei. Virei cliente fiel.',
@@ -34,11 +34,11 @@ export default function TestimonialsSection() {
     {
       name: 'Rodrigo Santos',
       role: 'Produtor Cultural',
-      avatar: '/images/avatar-3.png',
-      artwork: '/images/testimonial-3.jpg',
+      avatar: '/images/avatar-3.webp',
+      artwork: '/images/testimonial-3.webp',
       headline: '“COBERTURA PERFEITA”',
       quote:
-        'Trabalho de altíssimo nível artístico. Eles fizeram uma cobertura (cover-up) no meu braço que superou qualquer expectativa. Transformaram uma tatuagem antiga numa obra-prima.',
+        'Trabalho de altíssimo nível artístico. O Agnaldo fez uma cobertura (cover-up) no meu braço que superou qualquer expectativa. Transformou uma tatuagem antiga numa obra-prima.',
     },
   ];
 
@@ -46,16 +46,7 @@ export default function TestimonialsSection() {
     () => {
       gsap.registerPlugin(ScrollTrigger);
 
-      // Heart float & parallax
-      gsap.to(heartRef.current, {
-        y: '-=12',
-        rotate: '-=2',
-        duration: 3.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-
+      // Heart parallax (idle float is CSS on the image)
       gsap.to(heartRef.current, {
         y: 110,
         rotate: -5,
@@ -68,17 +59,24 @@ export default function TestimonialsSection() {
       });
 
       // Review box entrance
-      gsap.from(boxRef.current, {
-        opacity: 0,
-        y: 40,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 75%',
-          toggleActions: 'play none none reverse',
-        },
+      gsap.set(boxRef.current, { opacity: 0, y: 40 });
+      let boxPlayed = false;
+      const revealBox = () => {
+        if (boxPlayed) return;
+        boxPlayed = true;
+        gsap.fromTo(
+          boxRef.current,
+          { opacity: 0, y: 40 },
+          { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' },
+        );
+      };
+      const boxTrigger = ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: 'top 75%',
+        once: true,
+        onEnter: revealBox,
       });
+      if (boxTrigger.progress > 0) revealBox();
     },
     { scope: containerRef },
   );
@@ -91,14 +89,15 @@ export default function TestimonialsSection() {
       {/* Floating Heart Graphic with Parallax */}
       <div
         ref={heartRef}
+        aria-hidden="true"
         className="absolute right-[-40px] top-10 w-[240px] sm:w-[320px] pointer-events-none z-10 opacity-70 select-none will-change-transform"
       >
         <Image
-          src="/images/floating-heart.png"
+          src="/images/floating-heart.webp"
           alt=""
           width={362}
           height={800}
-          className="w-full h-auto drop-shadow-[0_20px_45px_rgba(0,0,0,0.85)]"
+          className="float-heart w-full h-auto drop-shadow-[0_20px_45px_rgba(0,0,0,0.85)]"
         />
       </div>
 
@@ -112,7 +111,7 @@ export default function TestimonialsSection() {
             </span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight max-w-xl">
-            O QUE NOSSOS CLIENTES DIZEM
+            O QUE OS CLIENTES DIZEM
           </h2>
         </div>
 
@@ -129,6 +128,7 @@ export default function TestimonialsSection() {
                   src={testimonials[activeTab].artwork}
                   alt={testimonials[activeTab].name}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-all duration-700 hover:scale-105"
                 />
               </div>
@@ -163,6 +163,7 @@ export default function TestimonialsSection() {
                         src={item.avatar}
                         alt={item.name}
                         fill
+                        sizes="48px"
                         className="object-cover"
                       />
                     </div>
