@@ -2,41 +2,48 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { useCart } from '@/context/CartContext';
+import { ShoppingBag, Plus } from 'lucide-react';
 
 export default function ProductsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-
-  const whatsappBase =
-    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20comprar%20o%20produto:%20';
+  const { addItem, setIsCartOpen } = useCart();
 
   const products = [
     {
+      id: 'pomada-cicatrizante-100g',
       title: 'POMADA CICATRIZANTE (100G)',
       description: 'Fórmula calmante natural com vitamina E para cicatrização perfeita.',
-      price: 'R$ 45,00',
+      price: 45.0,
+      priceFormatted: 'R$ 45,00',
       image: '/images/product-ink-100ml.png',
     },
     {
+      id: 'sabonete-antisseptico-250ml',
       title: 'SABONETE ANTISSÉPTICO (250ML)',
       description: 'Higienização profunda com pH fisiológico para pele recém tatuada.',
-      price: 'R$ 38,00',
+      price: 38.0,
+      priceFormatted: 'R$ 38,00',
       image: '/images/product-ink-500ml.png',
     },
     {
+      id: 'kit-cuidado-completo',
       title: 'KIT CUIDADO COMPLETO',
       description: 'Pomada, sabonete especial e filme protetor respirável.',
-      price: 'R$ 95,00',
+      price: 95.0,
+      priceFormatted: 'R$ 95,00',
       image: '/images/product-ink-colorpack.png',
     },
     {
+      id: 'camiseta-mantena-tattoo',
       title: 'CAMISETA MANTENA TATTOO',
       description: 'Algodão premium 100% com arte autoral silkada nas costas.',
-      price: 'R$ 89,00',
+      price: 89.0,
+      priceFormatted: 'R$ 89,00',
       image: '/images/product-machine-modelx.png',
     },
   ];
@@ -90,8 +97,8 @@ export default function ProductsSection() {
             PRODUTOS DO ESTÚDIO
           </h2>
           <p className="text-base text-neutral-400 leading-relaxed">
-            Produtos profissionais selecionados para a cicatrização perfeita da sua tatuagem e
-            merch exclusivo do Mantena Tattoo.
+            Monte seu carrinho e envie seu pedido formatado diretamente para nosso atendimento no
+            WhatsApp como uma nota fiscal impressa.
           </p>
         </div>
 
@@ -100,9 +107,9 @@ export default function ProductsSection() {
           ref={gridRef}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-16"
         >
-          {products.map((item, index) => (
+          {products.map((item) => (
             <div
-              key={index}
+              key={item.id}
               className="bg-[#18181b] border border-white/10 p-6 flex flex-col justify-between hover:border-[#F8133C]/60 hover:bg-[#1f1f23] transition-all duration-300 group will-change-transform"
             >
               <div>
@@ -124,33 +131,47 @@ export default function ProductsSection() {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                <span className="text-base font-black text-white tracking-tight">
-                  {item.price}
-                </span>
-                <Link
-                  href={`${whatsappBase}${encodeURIComponent(item.title)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs uppercase font-extrabold text-[#F8133C] group-hover:translate-x-1 transition-transform"
+              <div className="pt-4 border-t border-white/10">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-base font-black text-white tracking-tight">
+                    {item.priceFormatted}
+                  </span>
+                  <span className="text-[11px] text-neutral-400 font-semibold uppercase">
+                    Em estoque
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    addItem({
+                      id: item.id,
+                      title: item.title,
+                      price: item.price,
+                      priceFormatted: item.priceFormatted,
+                      image: item.image,
+                    })
+                  }
+                  className="w-full bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-xs uppercase tracking-wider py-3 px-4 transition flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#F8133C]/20"
                 >
-                  Pedir no Whats &rarr;
-                </Link>
+                  <Plus className="w-4 h-4" />
+                  <span>Adicionar ao Carrinho</span>
+                </button>
               </div>
             </div>
           ))}
         </div>
 
-        {/* CTA Button */}
+        {/* CTA Button to open Cart */}
         <div className="text-center">
-          <Link
-            href="https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20os%20produtos%20dispon%C3%ADveis%20na%20loja%20do%20Mantena%20Tattoo"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/20"
+          <button
+            type="button"
+            onClick={() => setIsCartOpen(true)}
+            className="inline-flex items-center gap-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 cursor-pointer"
           >
-            Consultar disponibilidade no WhatsApp
-          </Link>
+            <ShoppingBag className="w-5 h-5 text-[#F8133C]" />
+            <span>Ver Carrinho de Compras</span>
+          </button>
         </div>
       </div>
     </section>

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { useCart } from '@/context/CartContext';
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -15,8 +16,7 @@ export default function HeroSection() {
   const contentRef = useRef<HTMLDivElement>(null);
   const featuresRef = useRef<HTMLDivElement>(null);
 
-  const whatsappUrl =
-    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento%20e%20agendar%20minha%20tatuagem%20no%20Mantena%20Tattoo';
+  const { openTriage } = useCart();
 
   useGSAP(
     () => {
@@ -142,14 +142,13 @@ export default function HeroSection() {
           </p>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-16 sm:mb-24">
-            <Link
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/25"
+            <button
+              type="button"
+              onClick={() => openTriage('orcamento')}
+              className="bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/25 cursor-pointer"
             >
-              Agendar no WhatsApp
-            </Link>
+              Pedir Orçamento
+            </button>
             <Link
               href="#sobre"
               className="border border-white/20 hover:border-white text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 bg-transparent hover:bg-white/5 transition duration-200"

@@ -4,14 +4,14 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const whatsappUrl =
-    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Mantena%20Tattoo';
+  const { cartCount, setIsCartOpen, openTriage } = useCart();
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#121213]/95 backdrop-blur-md border-b border-white/10">
+    <header className="sticky top-0 z-40 w-full bg-[#121213]/95 backdrop-blur-md border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center shrink-0">
@@ -52,6 +52,7 @@ export default function Navbar() {
           {/* Cart button */}
           <button
             type="button"
+            onClick={() => setIsCartOpen(true)}
             className="flex items-center gap-2 text-white hover:text-[#F8133C] transition cursor-pointer"
             aria-label="Ver Carrinho"
           >
@@ -63,25 +64,47 @@ export default function Navbar() {
                 height={30}
                 className="w-7 h-7"
               />
-              <span className="absolute -top-1.5 -right-2 bg-[#F8133C] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                0
-              </span>
+              {cartCount > 0 && (
+                <span className="absolute -top-1.5 -right-2 bg-[#F8133C] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center animate-bounce">
+                  {cartCount}
+                </span>
+              )}
             </div>
           </button>
 
-          {/* Book Now Button */}
-          <Link
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-8 py-3.5 rounded-none transition duration-200 shadow-lg shadow-[#F8133C]/20"
+          {/* Book Now Button opening Triage */}
+          <button
+            type="button"
+            onClick={() => openTriage('orcamento')}
+            className="bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-8 py-3.5 rounded-none transition duration-200 shadow-lg shadow-[#F8133C]/20 cursor-pointer"
           >
             Agendar Sessão
-          </Link>
+          </button>
         </div>
 
         {/* Mobile menu trigger */}
         <div className="flex items-center gap-4 lg:hidden">
+          {/* Mobile Cart Trigger */}
+          <button
+            type="button"
+            onClick={() => setIsCartOpen(true)}
+            className="relative p-2 text-white"
+            aria-label="Carrinho"
+          >
+            <Image
+              src="/images/icon-cart.svg"
+              alt="Carrinho"
+              width={26}
+              height={26}
+              className="w-6 h-6"
+            />
+            {cartCount > 0 && (
+              <span className="absolute top-0 right-0 bg-[#F8133C] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                {cartCount}
+              </span>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -139,16 +162,26 @@ export default function Navbar() {
             Contato
           </Link>
           <div className="pt-2 flex items-center justify-between">
-            <span className="text-sm text-neutral-400">Carrinho (0)</span>
-            <Link
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileMenuOpen(false)}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setIsCartOpen(true);
+              }}
+              className="text-sm text-neutral-400 underline"
+            >
+              Carrinho ({cartCount})
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openTriage('orcamento');
+              }}
               className="bg-[#F8133C] text-white font-extrabold text-sm uppercase px-6 py-3"
             >
               Agendar
-            </Link>
+            </button>
           </div>
         </div>
       )}

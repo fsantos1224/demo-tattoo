@@ -6,6 +6,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { useCart } from '@/context/CartContext';
 
 export default function WhyUsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -15,8 +16,7 @@ export default function WhyUsSection() {
   const feature1Ref = useRef<HTMLDivElement>(null);
   const feature2Ref = useRef<HTMLDivElement>(null);
 
-  const whatsappUrl =
-    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20Mantena%20Tattoo';
+  const { openTriage } = useCart();
 
   useGSAP(
     () => {
@@ -145,14 +145,13 @@ export default function WhyUsSection() {
               </div>
             </div>
 
-            <Link
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/20"
+            <button
+              type="button"
+              onClick={() => openTriage('duvidas')}
+              className="inline-block bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/20 cursor-pointer"
             >
               Falar com nossa equipe
-            </Link>
+            </button>
           </div>
 
           {/* Right Column: Dual Images Composition with Depth Parallax */}

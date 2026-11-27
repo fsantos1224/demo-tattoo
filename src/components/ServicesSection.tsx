@@ -6,14 +6,14 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { useCart } from '@/context/CartContext';
 
 export default function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const bgMachineRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
 
-  const whatsappUrl =
-    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20';
+  const { openTriage } = useCart();
 
   const services = [
     {
@@ -22,7 +22,7 @@ export default function ServicesSection() {
         'Criações exclusivas em traço fino, blackwork, realismo e sombreamento profissional.',
       price: 'A partir de R$ 150',
       icon: '/images/service-tattoo.svg',
-      linkText: 'Tatuagem',
+      subject: 'orcamento',
     },
     {
       title: 'BODY PIERCING',
@@ -30,7 +30,7 @@ export default function ServicesSection() {
         'Aplicação rápida e segura com joalheria em titânio cirúrgico e assepsia completa.',
       price: 'A partir de R$ 80',
       icon: '/images/service-piercing.svg',
-      linkText: 'Piercing',
+      subject: 'piercing',
     },
     {
       title: 'COBERTURA E REFORMA',
@@ -38,7 +38,7 @@ export default function ServicesSection() {
         'Especialistas em cover-up para transformar tatuagens antigas ou revitalizar cores e traços.',
       price: 'Avaliação personalizada',
       icon: '/images/service-removal.svg',
-      linkText: 'Cobertura',
+      subject: 'cobertura',
     },
   ];
 
@@ -128,7 +128,8 @@ export default function ServicesSection() {
           {services.map((service, index) => (
             <div
               key={index}
-              className="bg-[#18181b] border border-white/10 p-8 lg:p-10 flex flex-col justify-between hover:border-[#F8133C]/60 hover:bg-[#1f1f23] transition-all duration-300 group will-change-transform"
+              className="bg-[#18181b] border border-white/10 p-8 lg:p-10 flex flex-col justify-between hover:border-[#F8133C]/60 hover:bg-[#1f1f23] transition-all duration-300 group will-change-transform cursor-pointer"
+              onClick={() => openTriage(service.subject)}
             >
               <div>
                 <div className="w-20 h-20 bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:scale-105 group-hover:border-[#F8133C] transition-all">
@@ -162,14 +163,13 @@ export default function ServicesSection() {
 
         {/* Actions Row */}
         <div className="flex flex-wrap items-center justify-center gap-5">
-          <Link
-            href="https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Mantena%20Tattoo"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/20"
+          <button
+            type="button"
+            onClick={() => openTriage('orcamento')}
+            className="bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/20 cursor-pointer"
           >
-            Agendar no WhatsApp
-          </Link>
+            Fazer Triagem de Orçamento
+          </button>
           <Link
             href="#portfolio"
             className="border border-white/20 hover:border-white text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 bg-transparent hover:bg-white/5 transition duration-200"

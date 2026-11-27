@@ -3,10 +3,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin, Phone } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
 
 export default function Footer() {
-  const whatsappUrl =
-    'https://wa.me/5531975425077?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20Mantena%20Tattoo';
+  const { openTriage } = useCart();
 
   return (
     <footer id="contato" className="bg-[#0b0b0c] text-neutral-400 pt-20 pb-12 border-t border-white/10">
@@ -36,14 +36,13 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-[#F8133C] shrink-0" />
-                <Link
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition"
+                <button
+                  type="button"
+                  onClick={() => openTriage('duvidas')}
+                  className="hover:text-white transition text-left cursor-pointer"
                 >
                   (31) 97542-5077
-                </Link>
+                </button>
               </div>
               <div className="flex items-center gap-3">
                 <Image
@@ -75,15 +74,14 @@ export default function Footer() {
               >
                 ig
               </Link>
-              <Link
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#F8133C] hover:border-[#F8133C] transition"
+              <button
+                type="button"
+                onClick={() => openTriage('duvidas')}
+                aria-label="Atendimento"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#F8133C] hover:border-[#F8133C] transition cursor-pointer"
               >
                 wz
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -152,22 +150,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Agendamento Rápido */}
+          {/* Agendamento com Triagem Obrigatória */}
           <div>
             <h4 className="text-sm font-black uppercase tracking-widest text-white mb-6">
-              Orçamento Rápido
+              Triagem de Contato
             </h4>
             <p className="text-xs text-neutral-400 mb-4 leading-relaxed">
-              Mande sua ideia no WhatsApp para receber orçamento e disponibilidade de datas.
+              Preencha o formulário para enviar os detalhes do seu projeto antes de iniciar o
+              atendimento.
             </p>
-            <Link
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block w-full text-center bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-xs uppercase tracking-widest py-3.5 transition"
+            <button
+              type="button"
+              onClick={() => openTriage('orcamento')}
+              className="w-full text-center bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-xs uppercase tracking-widest py-3.5 transition cursor-pointer"
             >
-              Falar no WhatsApp
-            </Link>
+              Iniciar Triagem
+            </button>
           </div>
         </div>
 
