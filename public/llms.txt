@@ -1,0 +1,22 @@
+# Mantena Tattoo
+
+> Estúdio de tatuagem e piercing em Belo Horizonte, comandado pelo tatuador Agnaldo Junior desde 2001. Arte autoral, biossegurança rigorosa e atendimento no bairro Padre Eustáquio.
+
+## Sobre o artista Agnaldo Junior
+- [Sobre o artista](https://demo-tattoo.vercel.app/#sobre): trajetória, estilos e diferenciais do estúdio de Agnaldo Junior.
+
+## Serviços
+- [Serviços do estúdio](https://demo-tattoo.vercel.app/#servicos): tatuagem autoral, body piercing e cobertura/reforma (cover-up).
+
+## Portfólio
+- [Portfólio de tatuagens](https://demo-tattoo.vercel.app/#portfolio): trabalhos autorais em traço fino, blackwork, realismo e geek.
+
+## Loja
+- [Produtos do estúdio](https://demo-tattoo.vercel.app/#produtos): pomadas cicatrizantes, sabonete antisséptico, kit de cuidados e camiseta oficial.
+
+## Contato e localização
+- [Contato pelo WhatsApp](https://wa.me/5531975425077): triagem e agendamento direto com o estúdio.
+- [Localização](https://demo-tattoo.vercel.app/#contato): Rua Jacutinga, 655, Padre Eustáquio, Belo Horizonte - MG. Telefone (31) 97542-5077.
+
+## Instagram
+- [@mantenatattoo](https://www.instagram.com/mantenatattoo): flashes diários, artes autorais e o dia a dia do estúdio.

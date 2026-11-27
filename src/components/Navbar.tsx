@@ -16,10 +16,10 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center shrink-0">
           <Image
-            src="/images/logo-header.svg"
+            src="/images/mini-logo.webp"
             alt="Mantena Tattoo"
             width={194}
-            height={42}
+            height={60}
             className="h-10 w-auto"
             priority
           />

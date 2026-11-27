@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local client artifacts
+tasks.md
+pagespeed-seo-checklist.md
+.vercel/
+

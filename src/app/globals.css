@@ -11,15 +11,61 @@
   --color-brand-border: rgba(255, 255, 255, 0.12);
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background-color: #121213;
   color: #ffffff;
   font-family: var(--font-inter), sans-serif;
-  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-barlow), sans-serif;
   text-transform: uppercase;
   font-weight: 900;
+}
+
+/* Idle decorative loops moved out of the JS ticker into CSS.
+   Applied to the child image so GSAP keeps the wrapper transform for parallax. */
+@keyframes float-machine {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(2.5deg); }
+}
+
+.float-machine {
+  animation: float-machine 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes float-heart {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-2deg); }
+}
+
+.float-heart {
+  animation: float-heart 3.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes float-dragon {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+.float-dragon {
+  animation: float-dragon 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes pulse-play {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.pulse-play {
+  animation: pulse-play 1.8s ease-in-out infinite;
+  will-change: transform;
 }
