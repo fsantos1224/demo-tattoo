@@ -22,7 +22,6 @@ export default function ServicesSection() {
         'Criações exclusivas em traço fino, blackwork, realismo e sombreamento profissional.',
       price: 'A partir de R$ 150',
       icon: '/images/service-tattoo.svg',
-      subject: 'orcamento',
     },
     {
       title: 'BODY PIERCING',
@@ -30,15 +29,13 @@ export default function ServicesSection() {
         'Aplicação rápida e segura com joalheria em titânio cirúrgico e assepsia completa.',
       price: 'A partir de R$ 80',
       icon: '/images/service-piercing.svg',
-      subject: 'piercing',
     },
     {
       title: 'COBERTURA E REFORMA',
       description:
-        'Especialistas em cover-up para transformar tatuagens antigas ou revitalizar cores e traços.',
+        'Especialista em cover-up para transformar tatuagens antigas ou revitalizar cores e traços.',
       price: 'Avaliação personalizada',
       icon: '/images/service-removal.svg',
-      subject: 'cobertura',
     },
   ];
 
@@ -58,22 +55,36 @@ export default function ServicesSection() {
         },
       });
 
-      // Staggered reveal of service cards
+      // Staggered reveal of service cards (fromTo: never locks the hidden from-state)
       if (cardsRef.current) {
-        const cards = cardsRef.current.children;
-        gsap.from(cards, {
-          opacity: 0,
-          y: 60,
-          scale: 0.95,
-          duration: 0.9,
-          stagger: 0.18,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: cardsRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
-          },
+        const cards = Array.from(cardsRef.current.children);
+        let played = false;
+        const reveal = () => {
+          if (played) return;
+          played = true;
+          gsap.fromTo(
+            cards,
+            { opacity: 0, y: 60, scale: 0.95 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.9,
+              stagger: 0.18,
+              ease: 'power3.out',
+            },
+          );
+        };
+
+        gsap.set(cards, { opacity: 0, y: 60, scale: 0.95 });
+        const trigger = ScrollTrigger.create({
+          trigger: cardsRef.current,
+          start: 'top 80%',
+          once: true,
+          onEnter: reveal,
         });
+        // Page may mount already scrolled past the start (anchor/refresh)
+        if (trigger.progress > 0) reveal();
       }
     },
     { scope: containerRef },
@@ -111,7 +122,7 @@ export default function ServicesSection() {
               className="w-6 h-auto"
             />
             <span className="text-xs sm:text-sm font-black tracking-[0.2em] uppercase text-[#F8133C]">
-              NOSSAS ESPECIALIDADES
+              ESPECIALIDADES DO ESTÚDIO
             </span>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-5">
@@ -128,8 +139,8 @@ export default function ServicesSection() {
           {services.map((service, index) => (
             <div
               key={index}
-              className="bg-[#18181b] border border-white/10 p-8 lg:p-10 flex flex-col justify-between hover:border-[#F8133C]/60 hover:bg-[#1f1f23] transition-all duration-300 group will-change-transform cursor-pointer"
-              onClick={() => openTriage(service.subject)}
+              className="bg-[#18181b] border border-white/10 p-8 lg:p-10 flex flex-col justify-between hover:border-[#F8133C]/60 hover:bg-[#1f1f23] transition-colors duration-300 group will-change-transform cursor-pointer"
+              onClick={() => openTriage('orcamento')}
             >
               <div>
                 <div className="w-20 h-20 bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:scale-105 group-hover:border-[#F8133C] transition-all">
@@ -174,7 +185,7 @@ export default function ServicesSection() {
             href="#portfolio"
             className="border border-white/20 hover:border-white text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 bg-transparent hover:bg-white/5 transition duration-200"
           >
-            Ver nosso portfólio
+            Ver o portfólio
           </Link>
         </div>
       </div>

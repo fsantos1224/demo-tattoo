@@ -20,7 +20,7 @@ export default function ProductsSection() {
       description: 'Fórmula calmante natural com vitamina E para cicatrização perfeita.',
       price: 45.0,
       priceFormatted: 'R$ 45,00',
-      image: '/images/product-ink-100ml.png',
+      image: '/images/product-ink-100ml.webp',
     },
     {
       id: 'sabonete-antisseptico-250ml',
@@ -28,7 +28,7 @@ export default function ProductsSection() {
       description: 'Higienização profunda com pH fisiológico para pele recém tatuada.',
       price: 38.0,
       priceFormatted: 'R$ 38,00',
-      image: '/images/product-ink-500ml.png',
+      image: '/images/product-ink-500ml.webp',
     },
     {
       id: 'kit-cuidado-completo',
@@ -36,7 +36,7 @@ export default function ProductsSection() {
       description: 'Pomada, sabonete especial e filme protetor respirável.',
       price: 95.0,
       priceFormatted: 'R$ 95,00',
-      image: '/images/product-ink-colorpack.png',
+      image: '/images/product-ink-colorpack.webp',
     },
     {
       id: 'camiseta-mantena-tattoo',
@@ -44,7 +44,7 @@ export default function ProductsSection() {
       description: 'Algodão premium 100% com arte autoral silkada nas costas.',
       price: 89.0,
       priceFormatted: 'R$ 89,00',
-      image: '/images/product-machine-modelx.png',
+      image: '/images/product-machine-modelx.webp',
     },
   ];
 
@@ -52,21 +52,36 @@ export default function ProductsSection() {
     () => {
       gsap.registerPlugin(ScrollTrigger);
 
+      // Staggered reveal of product cards (fromTo: never locks the hidden from-state)
       if (gridRef.current) {
-        const cards = gridRef.current.children;
-        gsap.from(cards, {
-          opacity: 0,
-          y: 50,
-          scale: 0.94,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
-          },
+        const cards = Array.from(gridRef.current.children);
+        let played = false;
+        const reveal = () => {
+          if (played) return;
+          played = true;
+          gsap.fromTo(
+            cards,
+            { opacity: 0, y: 50, scale: 0.94 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.8,
+              stagger: 0.12,
+              ease: 'power3.out',
+            },
+          );
+        };
+
+        gsap.set(cards, { opacity: 0, y: 50, scale: 0.94 });
+        const trigger = ScrollTrigger.create({
+          trigger: gridRef.current,
+          start: 'top 80%',
+          once: true,
+          onEnter: reveal,
         });
+        // Page may mount already scrolled past the start (anchor/refresh)
+        if (trigger.progress > 0) reveal();
       }
     },
     { scope: containerRef },
@@ -97,7 +112,7 @@ export default function ProductsSection() {
             PRODUTOS DO ESTÚDIO
           </h2>
           <p className="text-base text-neutral-400 leading-relaxed">
-            Monte seu carrinho e envie seu pedido formatado diretamente para nosso atendimento no
+            Monte seu carrinho e envie seu pedido formatado diretamente para o atendimento no
             WhatsApp como uma nota fiscal impressa.
           </p>
         </div>
@@ -110,7 +125,7 @@ export default function ProductsSection() {
           {products.map((item) => (
             <div
               key={item.id}
-              className="bg-[#18181b] border border-white/10 p-6 flex flex-col justify-between hover:border-[#F8133C]/60 hover:bg-[#1f1f23] transition-all duration-300 group will-change-transform"
+              className="bg-[#18181b] border border-white/10 p-6 flex flex-col justify-between hover:border-[#F8133C]/60 hover:bg-[#1f1f23] transition-colors duration-300 group will-change-transform"
             >
               <div>
                 {/* Product Image Box */}

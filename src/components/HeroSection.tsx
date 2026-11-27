@@ -60,17 +60,7 @@ export default function HeroSection() {
           '-=0.5',
         );
 
-      // Machine ambient floating idle animation
-      gsap.to(machineRef.current, {
-        y: '-=16',
-        rotate: '+=2.5',
-        duration: 3.2,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-
-      // Machine scroll-linked parallax scrub
+      // Machine scroll-linked parallax scrub (idle float is CSS on the image)
       gsap.to(machineRef.current, {
         y: 160,
         rotate: -8,
@@ -97,14 +87,15 @@ export default function HeroSection() {
       {/* Floating Tattoo Machine with GSAP Parallax & Float */}
       <div
         ref={machineRef}
+        aria-hidden="true"
         className="absolute right-[-60px] top-[10%] lg:right-[4%] lg:top-[12%] w-[260px] sm:w-[320px] md:w-[420px] lg:w-[480px] pointer-events-none z-10 opacity-70 lg:opacity-90 select-none will-change-transform"
       >
         <Image
           src="/images/floating-tattoo-machine.svg"
-          alt="Máquina de Tatuagem"
+          alt=""
           width={480}
-          height={650}
-          className="w-full h-auto drop-shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+          height={652}
+          className="float-machine w-full h-auto drop-shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
           priority
         />
       </div>
@@ -130,6 +121,7 @@ export default function HeroSection() {
             height={481}
             className="w-full h-auto object-contain drop-shadow-[0_15px_35px_rgba(248,19,60,0.25)]"
             priority
+            fetchPriority="high"
           />
         </div>
 
@@ -137,8 +129,8 @@ export default function HeroSection() {
         <div ref={contentRef}>
           <p className="max-w-2xl text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 font-normal">
             Desde 2001 transformando ideias e sentimentos em arte autoral na pele. Tatuagens
-            exclusivas, biossegurança rigorosa e os melhores artistas de BH no coração do Padre
-            Eustáquio.
+            exclusivas, biossegurança rigorosa e o traço autoral de Agnaldo Junior no coração do
+            Padre Eustáquio.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-16 sm:mb-24">
@@ -167,7 +159,7 @@ export default function HeroSection() {
             <div className="shrink-0 w-16 h-16 bg-white/5 border border-white/10 flex items-center justify-center p-3">
               <Image
                 src="/images/icon-artists.svg"
-                alt="Tatuadores Profissionais"
+                alt="Tatuador Profissional"
                 width={50}
                 height={50}
                 className="w-10 h-10 object-contain"
@@ -175,10 +167,10 @@ export default function HeroSection() {
             </div>
             <div>
               <h2 className="text-xl font-black uppercase text-white mb-2 tracking-wide">
-                TATUADORES PROFISSIONAIS
+                TATUADOR PROFISSIONAL
               </h2>
               <p className="text-sm text-neutral-400 leading-relaxed">
-                Artistas experientes prontos para desenvolver sua ideia do traço fino ao realismo.
+                Agnaldo Junior desenvolve sua ideia do traço fino ao realismo.
               </p>
             </div>
           </div>

@@ -44,38 +44,39 @@ export default function WhyUsSection() {
       });
 
       // Text and Features Reveal
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 75%',
-          toggleActions: 'play none none reverse',
-        },
-        defaults: { ease: 'power3.out' },
+      gsap.set(textContentRef.current, { opacity: 0, y: 40 });
+      gsap.set([feature1Ref.current, feature2Ref.current], { opacity: 0, x: -30 });
+      let played = false;
+      const reveal = () => {
+        if (played) return;
+        played = true;
+        gsap
+          .timeline({ defaults: { ease: 'power3.out' } })
+          .fromTo(
+            textContentRef.current,
+            { opacity: 0, y: 40 },
+            { opacity: 1, y: 0, duration: 0.8 },
+          )
+          .fromTo(
+            feature1Ref.current,
+            { opacity: 0, x: -30 },
+            { opacity: 1, x: 0, duration: 0.6 },
+            '-=0.4',
+          )
+          .fromTo(
+            feature2Ref.current,
+            { opacity: 0, x: -30 },
+            { opacity: 1, x: 0, duration: 0.6 },
+            '-=0.3',
+          );
+      };
+      const trigger = ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: 'top 75%',
+        once: true,
+        onEnter: reveal,
       });
-
-      tl.from(textContentRef.current, {
-        opacity: 0,
-        y: 40,
-        duration: 0.8,
-      })
-        .from(
-          feature1Ref.current,
-          {
-            opacity: 0,
-            x: -30,
-            duration: 0.6,
-          },
-          '-=0.4',
-        )
-        .from(
-          feature2Ref.current,
-          {
-            opacity: 0,
-            x: -30,
-            duration: 0.6,
-          },
-          '-=0.3',
-        );
+      if (trigger.progress > 0) reveal();
     },
     { scope: containerRef },
   );
@@ -92,12 +93,12 @@ export default function WhyUsSection() {
           <div className="lg:col-span-7">
             <div ref={textContentRef}>
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-6">
-                POR QUE NOS ESCOLHER
+                POR QUE TATUAR COM O AGNALDO
               </h2>
               <p className="text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 max-w-xl">
-                Com tradição e excelência desde 2001, nosso estúdio em Belo Horizonte combina
-                técnicas refinadas, esterilização de ponta e materiais 100% descartáveis para você
-                tatuar com total segurança e tranquilidade.
+                Com tradição e excelência desde 2001, o estúdio de Agnaldo Junior em Belo Horizonte
+                combina técnicas refinadas, esterilização de ponta e materiais 100% descartáveis
+                para você tatuar com total segurança e tranquilidade.
               </p>
             </div>
 
@@ -106,7 +107,7 @@ export default function WhyUsSection() {
               <div className="shrink-0 w-14 h-14 bg-white/5 border border-white/10 flex items-center justify-center p-3">
                 <Image
                   src="/images/icon-artists.svg"
-                  alt="Tatuadores Profissionais"
+                  alt="Tatuador Profissional"
                   width={40}
                   height={40}
                   className="w-8 h-8 object-contain"
@@ -114,11 +115,11 @@ export default function WhyUsSection() {
               </div>
               <div>
                 <h3 className="text-lg font-black uppercase text-white mb-1.5 tracking-wide">
-                  TATUADORES PROFISSIONAIS
+                  TATUADOR PROFISSIONAL
                 </h3>
                 <p className="text-sm text-neutral-400 leading-relaxed max-w-md">
-                  Equipe qualificada com domínio dos estilos mais procurados: Blackwork, Fineline,
-                  Realismo, Geek e Tradicional.
+                  Agnaldo Junior domina os estilos mais procurados: Blackwork, Fineline, Realismo,
+                  Geek e Tradicional.
                 </p>
               </div>
             </div>
@@ -139,7 +140,7 @@ export default function WhyUsSection() {
                   DESENHOS EXCLUSIVOS
                 </h3>
                 <p className="text-sm text-neutral-400 leading-relaxed max-w-md">
-                  Criamos sua arte do zero, ajustando proporções e detalhes para harmonizar
+                  Crio sua arte do zero, ajustando proporções e detalhes para harmonizar
                   perfeitamente com o seu corpo.
                 </p>
               </div>
@@ -147,10 +148,10 @@ export default function WhyUsSection() {
 
             <button
               type="button"
-              onClick={() => openTriage('duvidas')}
+              onClick={() => openTriage('orcamento')}
               className="inline-block bg-[#F8133C] hover:bg-[#d90e32] text-white font-extrabold text-sm uppercase tracking-widest px-9 py-5 transition duration-200 shadow-xl shadow-[#F8133C]/20 cursor-pointer"
             >
-              Falar com nossa equipe
+              Falar com o Agnaldo
             </button>
           </div>
 
@@ -163,7 +164,7 @@ export default function WhyUsSection() {
                 className="relative z-10 w-[78%] border-2 border-white/15 overflow-hidden shadow-2xl will-change-transform"
               >
                 <Image
-                  src="/images/why-us-up.jpg"
+                  src="/images/why-us-up.webp"
                   alt="Processo criativo Mantena Tattoo"
                   width={341}
                   height={439}
@@ -177,7 +178,7 @@ export default function WhyUsSection() {
                 className="relative z-20 w-[78%] ml-auto -mt-24 sm:-mt-32 border-2 border-[#121213] outline outline-2 outline-white/15 overflow-hidden shadow-2xl will-change-transform"
               >
                 <Image
-                  src="/images/why-us-down.jpg"
+                  src="/images/why-us-down.webp"
                   alt="Tatuador em atendimento"
                   width={341}
                   height={439}

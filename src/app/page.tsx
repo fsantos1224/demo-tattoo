@@ -18,6 +18,10 @@ export default function HomePage() {
     <CartProvider>
       <SmoothScroll>
         <main className="min-h-screen flex flex-col bg-[#121213] selection:bg-[#F8133C] selection:text-white">
+          <h1 className="sr-only">
+            Mantena Tattoo — Estúdio de tatuagem e piercing em Belo Horizonte com o tatuador
+            Agnaldo Junior
+          </h1>
           <Navbar />
           <HeroSection />
           <WhyUsSection />

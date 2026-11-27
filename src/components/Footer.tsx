@@ -16,16 +16,16 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Link href="/" className="inline-block mb-6">
               <Image
-                src="/images/logo-header.svg"
+                src="/images/mini-logo.webp"
                 alt="Mantena Tattoo"
                 width={194}
-                height={42}
+                height={60}
                 className="h-9 w-auto"
               />
             </Link>
             <p className="text-sm leading-relaxed text-neutral-400 max-w-sm mb-6">
-              Desde 2001 transformando pele em tela com identidade, precisão e arte autoral no
-              coração de Belo Horizonte.
+              Estúdio do tatuador Agnaldo Junior. Desde 2001 transformando pele em tela com
+              identidade, precisão e arte autoral no coração de Belo Horizonte.
             </p>
 
             {/* Address & Phone Badges */}
@@ -38,7 +38,7 @@ export default function Footer() {
                 <Phone className="w-5 h-5 text-[#F8133C] shrink-0" />
                 <button
                   type="button"
-                  onClick={() => openTriage('duvidas')}
+                  onClick={() => openTriage('orcamento')}
                   className="hover:text-white transition text-left cursor-pointer"
                 >
                   (31) 97542-5077
@@ -46,7 +46,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <Image
-                  src="/images/icon-instagram.png"
+                  src="/images/icon-instagram.webp"
                   alt="Instagram"
                   width={20}
                   height={20}
@@ -76,7 +76,7 @@ export default function Footer() {
               </Link>
               <button
                 type="button"
-                onClick={() => openTriage('duvidas')}
+                onClick={() => openTriage('orcamento')}
                 aria-label="Atendimento"
                 className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#F8133C] hover:border-[#F8133C] transition cursor-pointer"
               >
@@ -87,9 +87,9 @@ export default function Footer() {
 
           {/* Menu column */}
           <div>
-            <h4 className="text-sm font-black uppercase tracking-widest text-white mb-6">
+            <h3 className="text-sm font-black uppercase tracking-widest text-white mb-6">
               Navegação
-            </h4>
+            </h3>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link href="/" className="hover:text-white transition">
@@ -98,7 +98,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="#sobre" className="hover:text-white transition">
-                  Sobre Nós
+                  Sobre o Artista
                 </Link>
               </li>
               <li>
@@ -126,9 +126,9 @@ export default function Footer() {
 
           {/* Horários e Atendimento */}
           <div>
-            <h4 className="text-sm font-black uppercase tracking-widest text-white mb-6">
+            <h3 className="text-sm font-black uppercase tracking-widest text-white mb-6">
               Atendimento
-            </h4>
+            </h3>
             <ul className="space-y-3 text-sm">
               <li>
                 <span className="text-white block font-bold">Segunda a Sexta:</span>
@@ -152,9 +152,9 @@ export default function Footer() {
 
           {/* Agendamento com Triagem Obrigatória */}
           <div>
-            <h4 className="text-sm font-black uppercase tracking-widest text-white mb-6">
+            <h3 className="text-sm font-black uppercase tracking-widest text-white mb-6">
               Triagem de Contato
-            </h4>
+            </h3>
             <p className="text-xs text-neutral-400 mb-4 leading-relaxed">
               Preencha o formulário para enviar os detalhes do seu projeto antes de iniciar o
               atendimento.
